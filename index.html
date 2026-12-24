@@ -880,8 +880,14 @@
     /* Services Grid */
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+    }
+
+    @media (max-width: 640px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .service-card {
@@ -918,6 +924,41 @@
     }
 
     /* Projects — Bookia */
+    .project-card-spaced {
+      margin-top: 1.5rem;
+    }
+
+    .projects-duo {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .projects-duo .feature-pills {
+      grid-template-columns: 1fr;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 820px) {
+      .projects-duo {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .team-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-text);
+      background: var(--gold-soft);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
     .project-feature-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1247,7 +1288,7 @@
         <div class="about-prose">
           <p class="lead">Hi, I'm Mahmoud Ragab, a Flutter mobile developer. I work on turning ideas into apps that are clear and easy to use.</p>
           <p>To me, a good app is about more than looks. Users need screens they understand at a glance, and owners need an app that can grow without being rebuilt from scratch. So I care about both what appears on screen and what sits behind it: code structure and state management.</p>
-          <p>I built my Flutter foundation through the Flutter Diploma at Eraasoft Academy, and I apply it in hands-on projects. One of them is Bookia, a book app where I use Cubit for state management, with a home screen featuring a slider and a best sellers list.</p>
+          <p>I built my Flutter foundation through the Flutter Diploma at Eraasoft Academy, and I apply it in hands-on projects that grew step by step: I started with a <strong>Grocery</strong> app, where I built the complete shopping UI — shop, explore, cart, favorites and checkout. Then I built a <strong>To-Do</strong> app, where I added real local storage with Hive so tasks and the user profile stay saved on the device. After that came <strong>Bookia</strong>, a book store app where I connected a real REST API and used Cubit for state management, with a home screen featuring a slider and a best sellers list.</p>
           <p>I also practice problem solving in C++. It has taught me to understand a problem before writing code, break it into small steps, and look beyond the first solution that works.</p>
 
           <div class="about-cta-box">
@@ -1294,8 +1335,8 @@
         <h2 class="section-title">How I Got Started</h2>
       </div>
       <div class="story-card">
-        <p>My path into mobile development started with curiosity about how everyday apps feel fast and effortless on both Android and iOS. That led me to Dart and Flutter—and eventually to completing the Flutter Diploma at Eraasoft Academy.</p>
-        <p>Through hands-on projects like <strong>Bookia</strong>, I learned how to connect real REST APIs, manage complex screen states cleanly with Cubit/Bloc, and pay attention to the details users notice immediately: responsive layouts, smooth transitions, and clear navigation.</p>
+        <p>I am a Computer Science student, and my path into mobile development started with curiosity about how everyday apps feel fast and effortless on both Android and iOS. That led me to Dart and Flutter—and eventually to completing the Flutter Diploma at Eraasoft Academy.</p>
+        <p>I started with a <strong>Grocery</strong> app, building the full shopping journey as a responsive UI: onboarding, sign in, shop and explore screens, categories and filters, favorites, cart and checkout. Then I built a <strong>To-Do</strong> app, where the challenge moved from screens to data — saving tasks and the user profile locally with Hive, with color-coded task cards and status tracking. After that came <strong>Bookia</strong>, where I connected a real REST API, managed complex screen states cleanly with Cubit/Bloc, and paid attention to the details users notice immediately: responsive layouts, smooth transitions, and clear navigation.</p>
         <p>Alongside Flutter, practicing competitive problem solving in C++ shaped the way I debug and architect apps—breaking big features into small, testable pieces before writing code.</p>
       </div>
     </div>
@@ -1398,36 +1439,30 @@
         <h2 class="section-title">What I Can Build</h2>
       </div>
       <div class="services-grid">
-        <div class="service-card">
-          <div class="service-num">01</div>
-          <h3>On-Demand Apps</h3>
-          <p>Smooth booking, tracking, and real-time mobile flows designed for quick user actions.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-num">02</div>
-          <h3>Stores & Bookings</h3>
-          <p>Product catalogs, wishlists, shopping carts, and clean checkout experiences.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-num">03</div>
-          <h3>Subscription & SaaS Apps</h3>
-          <p>User dashboards, authentication flows, and scalable account management.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-num">04</div>
-          <h3>Cross-Platform & MVP</h3>
-          <p>One Flutter codebase for Android and iOS to validate your idea faster and smarter.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-num">05</div>
-          <h3>Maintenance & Updates</h3>
-          <p>Bug fixing, UI polish, refactoring, and adding new features to existing Flutter apps.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-num">06</div>
-          <h3>Security & Privacy</h3>
-          <p>Clean token handling, OTP verification flows, and structured authentication states.</p>
-        </div>
+        <button type="button" class="skill-img-card" data-lightbox-src="img/service-1-on-demand.jpg" data-lightbox-caption="On-Demand Apps — apps for ordering food, rides, home services, and healthcare services">
+          <img src="img/service-1-on-demand.jpg" alt="On-Demand Apps — apps for ordering food, rides, home services, and healthcare services" loading="lazy" />
+          <span class="skill-zoom-pill">Zoom</span>
+        </button>
+        <button type="button" class="skill-img-card" data-lightbox-src="img/service-2-marketplace-booking.jpg" data-lightbox-caption="Marketplace &amp; Booking Apps — multi-vendor marketplaces and booking apps for travel, appointments, and services">
+          <img src="img/service-2-marketplace-booking.jpg" alt="Marketplace &amp; Booking Apps — multi-vendor marketplaces and booking apps for travel, appointments, and services" loading="lazy" />
+          <span class="skill-zoom-pill">Zoom</span>
+        </button>
+        <button type="button" class="skill-img-card" data-lightbox-src="img/service-3-subscription-saas.jpg" data-lightbox-caption="Subscription-Based Apps (SaaS) — mobile apps for services that run on a subscription model">
+          <img src="img/service-3-subscription-saas.jpg" alt="Subscription-Based Apps (SaaS) — mobile apps for services that run on a subscription model" loading="lazy" />
+          <span class="skill-zoom-pill">Zoom</span>
+        </button>
+        <button type="button" class="skill-img-card" data-lightbox-src="img/service-4-cross-platform-mvp.jpg" data-lightbox-caption="Cross-Platform Development &amp; MVP — one Flutter codebase for both Android and iOS">
+          <img src="img/service-4-cross-platform-mvp.jpg" alt="Cross-Platform Development &amp; MVP — one Flutter codebase for both Android and iOS" loading="lazy" />
+          <span class="skill-zoom-pill">Zoom</span>
+        </button>
+        <button type="button" class="skill-img-card" data-lightbox-src="img/service-5-maintenance-updates.jpg" data-lightbox-caption="Maintenance &amp; Updates — ongoing support after launch, bug fixes, new features, and updates for new OS versions">
+          <img src="img/service-5-maintenance-updates.jpg" alt="Maintenance &amp; Updates — ongoing support after launch, bug fixes, new features, and updates for new OS versions" loading="lazy" />
+          <span class="skill-zoom-pill">Zoom</span>
+        </button>
+        <button type="button" class="skill-img-card" data-lightbox-src="img/service-6-security-privacy.jpg" data-lightbox-caption="Security &amp; Privacy — secure authentication, safe data handling, and privacy-conscious app design">
+          <img src="img/service-6-security-privacy.jpg" alt="Security &amp; Privacy — secure authentication, safe data handling, and privacy-conscious app design" loading="lazy" />
+          <span class="skill-zoom-pill">Zoom</span>
+        </button>
       </div>
     </div>
   </section>
@@ -1477,6 +1512,122 @@
           </div>
         </div>
       </article>
+
+      <article class="project-feature-card project-card-spaced">
+        <div class="project-top">
+          <div>
+            <h3>Grocery — Grocery Shopping App</h3>
+            <p>The project I started with: a complete grocery shopping journey in Flutter, from onboarding and sign in to browsing products, managing the cart, checkout and the user account.</p>
+          </div>
+          <a href="https://github.com/abohanafy7ragab/grocery2" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+            View on GitHub ↗
+          </a>
+        </div>
+
+        <div class="feature-pills">
+          <div class="feature-pill"><strong>Shop &amp; Explore</strong>Auto-playing banner slider, exclusive offers, best selling and groceries sections, categories and filters.</div>
+          <div class="feature-pill"><strong>Cart &amp; Favorites</strong>Cart with quantity control and a favorites list with an &ldquo;Add All To Cart&rdquo; action.</div>
+          <div class="feature-pill"><strong>Checkout Flow</strong>Checkout bottom sheet with delivery, payment, promo code and total cost, plus order accepted and order failed states.</div>
+          <div class="feature-pill"><strong>Responsive UI</strong>ScreenUtil layouts, native splash screen, and email/password validation as you type.</div>
+        </div>
+
+        <div class="screenshots-row">
+          <div class="phone-frame" data-lightbox-src="img/grocery-shop.png" data-lightbox-caption="Grocery — Shop">
+            <img src="img/grocery-shop.png" alt="Grocery Shop screen" loading="lazy" />
+            <div class="phone-caption">Shop</div>
+          </div>
+          <div class="phone-frame" data-lightbox-src="img/grocery-explore.png" data-lightbox-caption="Grocery — Explore">
+            <img src="img/grocery-explore.png" alt="Grocery Explore screen" loading="lazy" />
+            <div class="phone-caption">Explore</div>
+          </div>
+          <div class="phone-frame" data-lightbox-src="img/grocery-cart.png" data-lightbox-caption="Grocery — Cart">
+            <img src="img/grocery-cart.png" alt="Grocery Cart screen" loading="lazy" />
+            <div class="phone-caption">Cart</div>
+          </div>
+          <div class="phone-frame" data-lightbox-src="img/grocery-checkout.png" data-lightbox-caption="Grocery — Checkout">
+            <img src="img/grocery-checkout.png" alt="Grocery Checkout screen" loading="lazy" />
+            <div class="phone-caption">Checkout</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-feature-card project-card-spaced">
+        <div class="project-top">
+          <div>
+            <h3>E-Commerce App<span class="team-tag">Team Project</span></h3>
+            <p>A team project: a complete e-commerce shopping experience built with Flutter, from onboarding and authentication to browsing products, checkout, orders and the user account.</p>
+          </div>
+          <a href="https://github.com/habibamahmoud5/ecommerce_app" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+            View on GitHub ↗
+          </a>
+        </div>
+
+        <div class="feature-pills">
+          <div class="feature-pill"><strong>Authentication</strong>Onboarding, login, sign up and reset password flows.</div>
+          <div class="feature-pill"><strong>Home &amp; Products</strong>Product browsing with categories, search, discover and filters, plus product details.</div>
+          <div class="feature-pill"><strong>Saved Items &amp; Cart</strong>Favorites management and a cart with quantity control and item removal.</div>
+          <div class="feature-pill"><strong>Checkout &amp; Orders</strong>Delivery addresses, payment methods and cards, order summary, order tracking and status.</div>
+        </div>
+
+        <div class="screenshots-row">
+          <div class="phone-frame" data-lightbox-src="img/ecommerce-discover.png" data-lightbox-caption="E-Commerce — Discover">
+            <img src="img/ecommerce-discover.png" alt="E-Commerce Discover screen" loading="lazy" />
+            <div class="phone-caption">Discover</div>
+          </div>
+          <div class="phone-frame" data-lightbox-src="img/ecommerce-cart.png" data-lightbox-caption="E-Commerce — Cart">
+            <img src="img/ecommerce-cart.png" alt="E-Commerce Cart screen" loading="lazy" />
+            <div class="phone-caption">Cart</div>
+          </div>
+          <div class="phone-frame" data-lightbox-src="img/ecommerce-payment.png" data-lightbox-caption="E-Commerce — Payment">
+            <img src="img/ecommerce-payment.png" alt="E-Commerce Payment Method screen" loading="lazy" />
+            <div class="phone-caption">Payment</div>
+          </div>
+          <div class="phone-frame" data-lightbox-src="img/ecommerce-track-order.png" data-lightbox-caption="E-Commerce — Track Order">
+            <img src="img/ecommerce-track-order.png" alt="E-Commerce Track Order screen" loading="lazy" />
+            <div class="phone-caption">Track Order</div>
+          </div>
+        </div>
+      </article>
+
+      <div class="projects-duo">
+        <article class="project-feature-card">
+          <div class="project-top">
+            <div>
+              <h3>To-Do App</h3>
+              <p>A clean task manager built after Grocery: organize your day with color-coded tasks that stay saved on your device.</p>
+            </div>
+            <a href="https://github.com/abohanafy7ragab/to-do-app" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+              View on GitHub ↗
+            </a>
+          </div>
+
+          <div class="feature-pills">
+            <div class="feature-pill"><strong>Profile Setup</strong>Create your profile on first launch, with name validation and a profile picture from camera or gallery.</div>
+            <div class="feature-pill"><strong>Task Management</strong>Add tasks with title, description, status and color; change status or delete from a quick dialog.</div>
+            <div class="feature-pill"><strong>Home Overview</strong>All tasks in one list with total, done and pending counters and status labels.</div>
+            <div class="feature-pill"><strong>Local Storage</strong>Tasks and profile saved on the device with Hive, with a responsive ScreenUtil UI.</div>
+          </div>
+        </article>
+
+        <article class="project-feature-card">
+          <div class="project-top">
+            <div>
+              <h3>XO Game</h3>
+              <p>A two-player Tic-Tac-Toe game played face to face on the same device, with custom names and a target number of wins.</p>
+            </div>
+            <a href="https://github.com/abohanafy7ragab/xo_app" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+              View on GitHub ↗
+            </a>
+          </div>
+
+          <div class="feature-pills">
+            <div class="feature-pill"><strong>Game Setup</strong>Custom names for both players, choose who plays first, and set the wins needed from 1 to 100.</div>
+            <div class="feature-pill"><strong>Face-to-Face Play</strong>The second player&rsquo;s side is rotated 180&deg;, so both players can sit facing each other.</div>
+            <div class="feature-pill"><strong>Smart Rounds</strong>Turn indicator, live score for both players, and early draw detection when no one can win.</div>
+            <div class="feature-pill"><strong>Winner Dialog</strong>Shown facing the winning player when they reach the target, with Arabic validation messages.</div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -1490,13 +1641,13 @@
       </div>
 
       <div class="contact-grid">
-        <a href="tel:+201008656377" class="contact-card">
-          <span class="contact-label">Phone</span>
+        <a href="https://wa.me/201008656377" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <span class="contact-label">Phone · WhatsApp</span>
           <span class="contact-value">+20 100 865 6377</span>
         </a>
-        <a href="mailto:mahfyfffdgf@gmail.com" class="contact-card">
+        <a href="mailto:mahmoud.ragab.ali357@gmail.com" class="contact-card">
           <span class="contact-label">Email</span>
-          <span class="contact-value">mahfyfffdgf@gmail.com</span>
+          <span class="contact-value">mahmoud.ragab.ali357@gmail.com</span>
         </a>
         <a href="https://www.linkedin.com/in/mahmoud-ragab-bba698402/" target="_blank" rel="noopener noreferrer" class="contact-card">
           <span class="contact-label">LinkedIn</span>
